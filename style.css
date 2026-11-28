@@ -2,8 +2,7 @@
 @media (prefers-color-scheme:dark){:root{--text:#ccc;--head:#eee;--muted:#c4c4c4;--line:#666;--bg:#181818}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Source Sans 3","Source Sans Pro",system-ui,sans-serif;font-size:16px;line-height:1.45}
-.banner{height:clamp(120px,14vw,200px);background:url(banner.jpg) 50% 25%/cover,url(banner.svg) center/cover}
-.banner svg{width:100%;height:100%;display:block}
+.banner{height:clamp(120px,14vw,200px);background:#697f91 url(banner.jpg) 50% 25%/cover}
 .avatar{width:116px;height:116px;border-radius:50%;background:var(--accent);color:#fff;border:3px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:56px;margin:-58px auto 0;position:relative;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
 h1{font-family:Lora,Georgia,serif;font-size:2.7rem;text-align:center;color:var(--head);margin:36px 16px 28px}
@@ -20,3 +19,6 @@ ul.pubs{padding-left:1.2em}
 
 /* Faint hexagonal lattice behind every page */
 body{background:var(--bg) url(hex.svg?v=3) repeat}
+
+/* Smooth cross-fade between pages in browsers that support it */
+@view-transition{navigation:auto}
