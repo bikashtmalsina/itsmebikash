@@ -1,5 +1,5 @@
-:root{--text:#333;--head:#222;--muted:#888;--line:#ddd;--accent:#7b1fa2;--bg:#fff}
-@media (prefers-color-scheme:dark){:root{--text:#ccc;--head:#eee;--muted:#999;--line:#444;--bg:#181818}}
+:root{--text:#333;--head:#222;--muted:#4a4a4a;--line:#999;--accent:#7b1fa2;--bg:#fff}
+@media (prefers-color-scheme:dark){:root{--text:#ccc;--head:#eee;--muted:#c4c4c4;--line:#666;--bg:#181818}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Source Sans 3","Source Sans Pro",system-ui,sans-serif;font-size:16px;line-height:1.45}
 .banner{height:clamp(120px,14vw,200px);background:url(banner.jpg) 50% 25%/cover,url(banner.svg) center/cover}
@@ -19,4 +19,4 @@ ul.pubs{padding-left:1.2em}
 @media(max-width:600px){h1{font-size:2rem}nav a{font-size:.7rem}}
 
 /* Faint hexagonal lattice behind every page */
-body{background:var(--bg) url(hex.svg) repeat}
+body{background:var(--bg) url(hex.svg?v=3) repeat}
