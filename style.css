@@ -8,15 +8,15 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:"Source Sans 3"
 .avatar img{width:100%;height:100%;object-fit:cover}
 h1{font-family:Lora,Georgia,serif;font-size:2.7rem;text-align:center;color:var(--head);margin:36px 16px 28px}
 .wrap{max-width:904px;margin:0 auto;padding:0 16px 60px}
-nav{display:flex;border-bottom:1px solid var(--line)}
-nav a{flex:1;text-align:center;padding:12px 0;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;margin-bottom:-1px}
-nav a.active{color:var(--head);border-bottom-color:var(--head);font-weight:700}
-nav a:hover{color:var(--head)}
+nav{display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.10)}
+nav a{flex:1;text-align:center;padding:11px 0;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:rgba(30,136,229,.10);text-decoration:none;transition:background-color .2s,color .2s,transform .2s}
+nav a:hover{color:var(--head);background:rgba(46,171,95,.22);transform:translateY(-1px)}
+nav a.active{color:#fff;font-weight:700;background:linear-gradient(135deg,#1565c0,#1b7f4d);box-shadow:0 3px 10px rgba(21,101,192,.35)}
 h2{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--head);margin:44px 0 14px}
 p,li{margin:0 0 .8em}
 a{color:var(--accent)}
 ul.pubs{padding-left:1.2em}
-@media(max-width:600px){h1{font-size:2rem}nav a{font-size:.7rem}}
+@media(max-width:600px){h1{font-size:2rem}nav{gap:3px;padding:4px}nav a{font-size:.68rem;letter-spacing:.04em}}
 
 /* Faint hexagonal lattice behind every page */
 body{background:var(--bg) url(hex.svg?v=3) repeat}
