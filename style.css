@@ -17,3 +17,6 @@ p,li{margin:0 0 .8em}
 a{color:var(--accent)}
 ul.pubs{padding-left:1.2em}
 @media(max-width:600px){h1{font-size:2rem}nav a{font-size:.7rem}}
+
+/* Faint hexagonal lattice behind every page */
+body{background:var(--bg) url(hex.svg) repeat}
