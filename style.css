@@ -1,0 +1,19 @@
+:root{--text:#333;--head:#222;--muted:#888;--line:#ddd;--accent:#7b1fa2;--bg:#fff}
+@media (prefers-color-scheme:dark){:root{--text:#ccc;--head:#eee;--muted:#999;--line:#444;--bg:#181818}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Source Sans 3","Source Sans Pro",system-ui,sans-serif;font-size:16px;line-height:1.45}
+.banner{height:clamp(120px,14vw,200px);background:url(banner.jpg) 50% 25%/cover,url(banner.svg) center/cover}
+.banner svg{width:100%;height:100%;display:block}
+.avatar{width:116px;height:116px;border-radius:50%;background:var(--accent);color:#fff;border:3px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:56px;margin:-58px auto 0;position:relative;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+h1{font-family:Lora,Georgia,serif;font-size:2.7rem;text-align:center;color:var(--head);margin:36px 16px 28px}
+.wrap{max-width:904px;margin:0 auto;padding:0 16px 60px}
+nav{display:flex;border-bottom:1px solid var(--line)}
+nav a{flex:1;text-align:center;padding:12px 0;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;margin-bottom:-1px}
+nav a.active{color:var(--head);border-bottom-color:var(--head);font-weight:700}
+nav a:hover{color:var(--head)}
+h2{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--head);margin:44px 0 14px}
+p,li{margin:0 0 .8em}
+a{color:var(--accent)}
+ul.pubs{padding-left:1.2em}
+@media(max-width:600px){h1{font-size:2rem}nav a{font-size:.7rem}}
