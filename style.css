@@ -127,3 +127,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#0a3574 url
 
 .more-static{margin:10px 0 0;font-weight:700}.more-static a{text-decoration:none}
 .rmse small{color:var(--muted)}
+
+.tile.sw .chips{margin:4px 0 0}
+.tile.sw .chips span{position:relative;z-index:0}

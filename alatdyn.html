@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALATDYN and FOCEX | Bikash Timalsina</title>
+<meta name="description" content="ALATDYN, a suite of anharmonic lattice dynamics codes, and FOCEX, its force-constant extraction code: purpose, components and capabilities.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="preload" as="image" href="banner.jpg"><link rel="stylesheet" href="style.css"><script src="nav.js" defer></script></head><body>
+<div class="banner"></div>
+<div class="avatar"><img src="avatar.jpg" alt="Bikash Timalsina"></div>
+<h1>Bikash Timalsina</h1>
+<div class="wrap eso">
+<nav><a href="index.html">Home</a><a href="research.html" class=active>Research</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></nav>
+
+<p class="back"><a href="research.html">&larr; Back to Research</a></p>
+
+<header class="eso-hero">
+<p class="tile-meta">Scientific software &middot; University of Virginia</p>
+<h2 class="eso-title">ALATDYN: Anharmonic Lattice Dynamics, and the FOCEX Code</h2>
+<p><strong>ALATDYN</strong> is an open-source suite of Fortran codes that computes the elastic, thermodynamic and thermal transport properties of crystalline solids from data on atomic forces and energies. Its core is <strong>FOCEX</strong> (FOrce Constant EXtraction), which turns supercell force data into an anharmonic model of the crystal. My part in the project was contributing to the development of FOCEX.</p>
+<div class="jump"><a href="#purpose">Purpose</a><a href="#parts">The codes</a><a href="#focex">FOCEX in depth</a><a href="#can">Capabilities</a><a href="#install">Getting it</a><a href="#refs">References</a></div>
+</header>
+
+<section id="purpose">
+<h2>Why build ALATDYN?</h2>
+<div class="eso-grid two">
+<article class="card">
+<h3>From forces to properties</h3>
+<p>Density functional theory (DFT) now routinely gives the energy of a crystal and the forces on its atoms. Lattice dynamics turns that information into the properties engineers care about: phonons, stiffness, heat capacity, thermal expansion and thermal conductivity.</p>
+<p>The bridge between the two is a set of <strong>force constants</strong>, the derivatives of the energy with respect to atomic displacements. ALATDYN extracts them from supercell data, which can come from DFT or from classical molecular dynamics, and then uses them to compute properties at finite temperature.</p>
+</article>
+<article class="card">
+<h3>The anharmonic model</h3>
+<p>The potential energy is written as a Taylor expansion in the atomic displacements u from a reference lattice:</p>
+<p class="eq">E = E<sub>0</sub> + &Sigma; &Pi;u + &frac12; &Sigma; &Phi;uu + &frac16; &Sigma; &Psi;uuu + <sup>1</sup>&frasl;<sub>24</sub> &Sigma; &chi;uuuu + &hellip;</p>
+<p>&Phi;, &Psi; and &chi; are the harmonic, cubic and quartic force constants; &Pi; is minus the residual force, zero at equilibrium. The harmonic terms give phonons; the higher-order, <strong>anharmonic</strong> terms describe how phonons scatter and how the crystal expands, which is what limits thermal conductivity.</p>
+</article>
+</div>
+<article class="card wide">
+<h3>What sets it apart</h3>
+<p>Many codes compute force constants, including ALAMODE, ShengBTE, Phonopy, hiPhive and TDEP. ALATDYN is similar in capability but differs in how the force constants are extracted and processed:</p>
+<div class="chips"><span>Force constants up to 8th order</span><span>All atoms displaced at once</span><span>Data from several supercell shapes</span><span>Full crystal symmetry in the thermal-conductivity solver</span><span>Free energy and equilibrium at high temperature</span><span>MD with the extracted force field</span></div>
+</article>
+</section>
+
+<section id="parts">
+<h2>The codes in the suite</h2>
+<article class="card wide">
+<svg class="diagram" viewBox="0 0 900 330" role="img" aria-label="ALATDYN workflow: SC-SNAPS builds displaced supercell snapshots, DFT or MD gives forces, FOCEX extracts force constants and computes phonons, elastic constants and QHA thermodynamics; its force constants feed THERMACOND, SCOP8 and ANFOMOD.">
+<defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b7f4d"/></marker>
+<linearGradient id="g5" x1="0" x2="1"><stop offset="0" stop-color="#1565c0"/><stop offset="1" stop-color="#1b7f4d"/></linearGradient></defs>
+<g font-family="Source Sans 3, sans-serif" font-size="14" fill="currentColor" text-anchor="middle">
+<rect x="10" y="40" width="160" height="96" rx="16" fill="#1565c0" fill-opacity=".12" stroke="#1565c0"/>
+<text x="90" y="72" font-weight="700">SC-SNAPS</text><text x="90" y="94">supercells and</text><text x="90" y="112">displaced snapshots</text>
+<line x1="174" y1="88" x2="214" y2="88" stroke="#1b7f4d" stroke-width="2.5" marker-end="url(#a5)"/>
+<rect x="220" y="40" width="160" height="96" rx="16" fill="#1565c0" fill-opacity=".12" stroke="#1565c0"/>
+<text x="300" y="72" font-weight="700">DFT or MD</text><text x="300" y="94">VASP, Quantum</text><text x="300" y="112">Espresso, &#8230;</text>
+<line x1="384" y1="88" x2="424" y2="88" stroke="#1b7f4d" stroke-width="2.5" marker-end="url(#a5)"/>
+<rect x="430" y="24" width="200" height="128" rx="18" fill="url(#g5)"/>
+<g fill="#fff"><text x="530" y="58" font-weight="700" font-size="18">FOCEX</text><text x="530" y="82">force constants</text><text x="530" y="102">rank 2, 3, 4, &#8230; 8</text><text x="530" y="128" font-size="12">+ phonons, elastic, QHA</text></g>
+<text x="300" y="164" font-size="12">forces vs. displacements (FORCEDISP)</text>
+<line x1="530" y1="156" x2="530" y2="196" stroke="#1b7f4d" stroke-width="2.5"/>
+<line x1="170" y1="196" x2="790" y2="196" stroke="#1b7f4d" stroke-width="2.5"/>
+<line x1="170" y1="196" x2="170" y2="222" stroke="#1b7f4d" stroke-width="2.5" marker-end="url(#a5)"/>
+<line x1="450" y1="196" x2="450" y2="222" stroke="#1b7f4d" stroke-width="2.5" marker-end="url(#a5)"/>
+<line x1="730" y1="196" x2="730" y2="222" stroke="#1b7f4d" stroke-width="2.5" marker-end="url(#a5)"/>
+<text x="650" y="188" font-size="12">fc2.dat, fc3.dat, fc4.dat, lat_fc.dat</text>
+<rect x="60" y="228" width="220" height="90" rx="16" fill="#1b7f4d" fill-opacity=".14" stroke="#1b7f4d"/>
+<text x="170" y="258" font-weight="700">THERMACOND</text><text x="170" y="280">thermal conductivity from</text><text x="170" y="298">the phonon Boltzmann equation</text>
+<rect x="340" y="228" width="220" height="90" rx="16" fill="#1b7f4d" fill-opacity=".14" stroke="#1b7f4d"/>
+<text x="450" y="258" font-weight="700">SCOP8</text><text x="450" y="280">self-consistent phonons:</text><text x="450" y="298">equilibrium at T and P</text>
+<rect x="620" y="228" width="220" height="90" rx="16" fill="#1b7f4d" fill-opacity=".14" stroke="#1b7f4d"/>
+<text x="730" y="258" font-weight="700">ANFOMOD</text><text x="730" y="280">MD with the force field;</text><text x="730" y="298">heat current, Green&#8211;Kubo</text>
+</g></svg>
+<p class="note">Workflow diagram drawn for this page from the paper and the documentation. FOCEX output is the input of all the other codes.</p>
+</article>
+
+<div class="eso-grid two">
+<article class="card">
+<p class="tile-meta">FOCEX</p>
+<h3>FOrce Constant EXtraction</h3>
+<p>Extracts harmonic and anharmonic force constants from supercell force&ndash;displacement data, then computes the phonon spectrum, elastic constants and thermodynamic properties within the quasi-harmonic approximation (QHA).</p>
+</article>
+<article class="card">
+<p class="tile-meta">THERMACOND</p>
+<h3>THERMAl CONDuctivity</h3>
+<p>Uses the cubic force constants and crystal symmetry to solve the phonon Boltzmann equation, within and beyond the relaxation-time approximation. It stores the collision matrix compactly using full symmetry, runs in parallel with MPI, and solves iteratively or directly by conjugate gradients.</p>
+</article>
+<article class="card">
+<p class="tile-meta">SCOP8</p>
+<h3>Self-COnsistent Phonons</h3>
+<p>Goes beyond the QHA: for a given temperature and pressure it minimizes the free energy with respect to strain, atomic positions and harmonic force constants, giving the equilibrium cell, the renormalized phonon bands and, potentially, phase changes.</p>
+</article>
+<article class="card">
+<p class="tile-meta">ANFOMOD</p>
+<h3>ANharmonic FOrce-field MOlecular Dynamics</h3>
+<p>Runs molecular dynamics in a supercell with the extracted polynomial force field and writes the heat current, so thermal conductivity can be computed with the Green&ndash;Kubo formula, including anharmonicity and defect scattering beyond perturbation theory.</p>
+</article>
+</div>
+<p class="note">Supporting tools: SC-SNAPS builds supercells and displaced snapshots; read_outcar and read_qe convert VASP and Quantum Espresso output to FOCEX input; Gnuplot scripts plot bands, force constants and QHA results. The documentation also describes a FOCEX agent that automates the path from a crystal structure to phonons, and a graphical interface.</p>
+</section>
+
+<section id="focex">
+<h2>FOCEX in depth</h2>
+<p class="src">My part of ALATDYN: contributing to the development of the force-constant extraction code.</p>
+
+<div class="flow">
+<div class="step"><span class="num">1</span><h3>Read the inputs</h3><p>Five small parameter files plus, for each supercell shape i, POSCAR<i>i</i> (reference structure) and FORCEDISP<i>i</i> (displacements and forces).</p></div>
+<div class="step"><span class="num">2</span><h3>Find the symmetry</h3><p>Identify the space group from the primitive cell and check that every supercell is consistent with it.</p></div>
+<div class="step"><span class="num">3</span><h3>Reduce the unknowns</h3><p>Map the full set of force constants of each rank onto a small set of independent (irreducible) ones, within the chosen range.</p></div>
+<div class="step"><span class="num">4</span><h3>Fit</h3><p>Stack invariance constraints and force equations into one over-determined linear system and solve it.</p></div>
+<div class="step"><span class="num">5</span><h3>Compute properties</h3><p>Phonons, DOS, Gr&uuml;neisen parameters, elastic constants, QHA thermodynamics and the dielectric response.</p></div>
+</div>
+
+<div class="eso-grid two">
+<article class="card">
+<h3>Physics built into the fit</h3>
+<p>Any physically meaningful set of force constants must respect certain invariances. FOCEX imposes them as linear constraints:</p>
+<ul>
+<li><strong>Permutation</strong> of indices: the order of derivatives does not matter.</li>
+<li><strong>Translation</strong> (acoustic sum rule): moving the whole crystal costs no energy, so acoustic phonons go to zero at &Gamma;.</li>
+<li><strong>Rotation</strong> and the <strong>Huang</strong> conditions: keep the long-wavelength behavior and the elastic tensor physical, for example the quadratic out-of-plane modes of 2D materials.</li>
+<li><strong>Point and space-group symmetry</strong> of the crystal, which greatly reduces the number of independent constants.</li>
+</ul>
+</article>
+<article class="card">
+<h3>One linear system</h3>
+<svg class="diagram" viewBox="0 0 520 250" role="img" aria-label="The linear system A times Phi equals b: the top block of A holds invariance relations with zeros on the right side, the bottom block holds powers of atomic displacements with the DFT forces on the right side.">
+<defs><linearGradient id="g6" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1565c0"/><stop offset="1" stop-color="#1b7f4d"/></linearGradient></defs>
+<g font-family="Source Sans 3, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<rect x="30" y="20" width="230" height="80" rx="10" fill="#7b1fa2" fill-opacity=".16" stroke="#7b1fa2"/>
+<text x="145" y="54" font-weight="700">Invariances [Y]</text><text x="145" y="74">translation, rotation, Huang</text>
+<rect x="30" y="104" width="230" height="120" rx="10" fill="#1565c0" fill-opacity=".14" stroke="#1565c0"/>
+<text x="145" y="152" font-weight="700">Displacements</text><text x="145" y="172">u, uu, uuu, &#8230; from every snapshot</text>
+<text x="145" y="244" font-weight="700">A</text>
+<rect x="290" y="20" width="50" height="204" rx="10" fill="url(#g6)"/>
+<text x="315" y="126" fill="#fff" font-weight="700" font-size="18">&#934;</text>
+<text x="315" y="244" font-weight="700">FCs</text>
+<text x="372" y="130" font-size="24" font-weight="700">=</text>
+<rect x="404" y="20" width="80" height="80" rx="10" fill="#7b1fa2" fill-opacity=".16" stroke="#7b1fa2"/>
+<text x="444" y="66" font-weight="700">0</text>
+<rect x="404" y="104" width="80" height="120" rx="10" fill="#1b7f4d" fill-opacity=".16" stroke="#1b7f4d"/>
+<text x="444" y="160" font-weight="700">&#8722;Forces</text><text x="444" y="180">from DFT</text>
+<text x="444" y="244" font-weight="700">b</text>
+</g></svg>
+<p>The system has many more equations than unknowns. It is solved by <strong>singular value decomposition</strong> or <strong>ridge regression</strong>; the documentation also describes fitting inside the space that satisfies the invariances exactly, and LASSO options that give sparser models.</p>
+</article>
+</div>
+
+<div class="eso-grid two">
+<article class="card">
+<h3>Good practice for the input data</h3>
+<ul>
+<li>A supercell of about 100 atoms or more usually gives a reasonable set of force constants.</li>
+<li>For harmonic constants, keep displacements small, on the order of 0.05 &Aring; or less.</li>
+<li>FOCEX can move <strong>all atoms at once</strong>, so each DFT calculation carries more information than moving one or two atoms.</li>
+<li>Displacements can be sampled as a superposition of normal modes from the canonical ensemble (the sc_snaps utility) to obtain effective force constants at high temperature.</li>
+<li>Several supercell shapes can be combined, for example a large cell for long-range harmonic constants and a smaller one with large displacements for anharmonic constants.</li>
+</ul>
+</article>
+<article class="card">
+<h3>Choices the user controls</h3>
+<div class="chips"><span>Ranks to fit (up to 8)</span><span>Neighbor shells per rank</span><span>Translation, rotation, Huang constraints</span><span>Fix lower ranks, fit higher ones</span><span>Born charges for polar crystals</span><span>k-path and k-mesh</span><span>Temperature window</span></div>
+<p>Truncating the range or order of the force constants is an approximation, so results such as phonon dispersions should be checked and the range increased until they stop changing.</p>
+<p class="note">Main outputs: irreducible and full force constants for each rank (fcN_irr.dat, fcN.dat), lat_fc.dat for the other codes, band structure and DOS, elastic constants (mech.dat) and QHA thermodynamics. The documentation lists export folders for ShengBTE and Phonopy.</p>
+</article>
+</div>
+</section>
+
+<section id="can">
+<h2>What FOCEX can compute</h2>
+<div class="eso-grid two">
+<article class="card">
+<h3>Phonons</h3>
+<ul>
+<li>Phonon dispersion from the dynamical matrix, with a phase convention that keeps eigenvectors continuous, giving well-defined group velocities.</li>
+<li>Density of states by the tetrahedron method in the full Brillouin zone and by Gaussian smearing in the irreducible zone.</li>
+<li>Non-analytic correction for ionic dielectrics (LO&ndash;TO splitting), using the dielectric tensor and Born effective charges from a separate DFPT calculation.</li>
+</ul>
+</article>
+<article class="card">
+<h3>Elastic and mechanical properties</h3>
+<ul>
+<li>The elastic tensor directly from the force constants.</li>
+<li>Bulk, shear and Young's moduli and the Poisson ratio.</li>
+<li>Sound speeds and the Debye temperature (documentation).</li>
+</ul>
+</article>
+<article class="card">
+<h3>Thermodynamics</h3>
+<ul>
+<li>Mode Gr&uuml;neisen parameters from phonons and cubic force constants.</li>
+<li>Within the QHA: free energy, entropy, heat capacity, thermal expansion and bulk modulus versus temperature.</li>
+<li>Beyond the QHA, through the variational free energy in SCOP8.</li>
+</ul>
+</article>
+<article class="card">
+<h3>Optical response</h3>
+<ul>
+<li>Static and frequency-dependent dielectric constant: electronic part plus the ionic polarizability of the optical modes.</li>
+<li>The infrared intensity of each zone-center mode from its induced dipole moment.</li>
+</ul>
+</article>
+</div>
+<p class="note">The paper illustrates FOCEX on germanium: fitted force constants, phonons, elastic constants and thermodynamic properties.</p>
+</section>
+
+<section id="install">
+<h2>Getting the code</h2>
+<article class="card wide">
+<div class="eso-grid two flat">
+<div>
+<p>ALATDYN is free software under the <strong>GPL-3.0</strong> license, written in Fortran 90, with each code in its own folder of the <a href="https://github.com/KeivanS/Anharmonic-lattice-dynamics">GitHub repository</a>.</p>
+<ul>
+<li>A Fortran compiler: GNU gfortran (version 9 or newer) or Intel ifort/ifx. FOCEX and ANFOMOD need nothing else.</li>
+<li>MPI only for THERMACOND and SCOP8.</li>
+<li>No external numerical library: the LAPACK diagonalization routine used is bundled with the source.</li>
+<li>Optional: Gnuplot for plots; Python for the FOCEX agent and helper tools.</li>
+</ul>
+</div>
+<div>
+<p class="eq" style="text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:.9rem;line-height:1.6;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--bg) 80%,#1565c0)">git clone https://github.com/KeivanS/Anharmonic-lattice-dynamics<br>cd Anharmonic-lattice-dynamics<br>./configure --install<br>make</p>
+<p class="note">Steps as given in the <a href="https://aladyn.readthedocs.io/en/latest/install.html">installation guide</a>. Questions go to the ALADYN forum on matsci.org or the GitHub issue tracker.</p>
+</div>
+</div>
+</article>
+</section>
+
+<section id="refs">
+<h2>References</h2>
+<ol class="refs">
+<li>Esfarjani, K., Stokes, H., Nayeb Sadeghi, S., Liang, Y., <strong>Timalsina, B.</strong>, Meng, H., Shiomi, J., Liao, B., and Sun, R. &ldquo;ALATDYN: A set of Anharmonic LATtice DYNamics codes to compute thermodynamic and thermal transport properties of crystalline solids.&rdquo; <em>Computer Physics Communications</em> 312, 109575 (2025). <a href="https://doi.org/10.1016/j.cpc.2025.109575">doi:10.1016/j.cpc.2025.109575</a></li>
+<li>ALATDYN documentation: <a href="https://aladyn.readthedocs.io/en/latest/install.html">Download and installation</a> and <a href="https://aladyn.readthedocs.io/en/latest/">user guide</a>, aladyn.readthedocs.io.</li>
+<li>Source code: <a href="https://github.com/KeivanS/Anharmonic-lattice-dynamics">github.com/KeivanS/Anharmonic-lattice-dynamics</a> (GPL-3.0).</li>
+</ol>
+<p class="note">The diagrams on this page were drawn for this site from the paper and documentation; no figures from the article are reproduced.</p>
+</section>
+
+<p class="back"><a href="research.html">&larr; Back to Research</a></p>
+</div></body></html>
