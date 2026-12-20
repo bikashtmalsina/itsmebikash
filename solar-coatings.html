@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar-Thermal Coatings | Bikash Timalsina</title>
+<meta name="description" content="The science of spectrally selective black nickel coatings for flat-plate solar thermal collectors, and why they matter for clean heating in Nepal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="preload" as="image" href="banner.jpg"><link rel="stylesheet" href="style.css"><script src="nav.js" defer></script></head><body>
+<div class="banner"></div>
+<div class="avatar"><img src="avatar.jpg" alt="Bikash Timalsina"></div>
+<h1>Bikash Timalsina</h1>
+<div class="wrap eso">
+<nav><a href="index.html">Home</a><a href="research.html" class=active>Research</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></nav>
+
+<p class="back"><a href="research.html">&larr; Back to Research</a></p>
+
+<header class="eso-hero">
+<p class="tile-meta">Kathmandu University &middot; January 2018&ndash;June 2019</p>
+<h2 class="eso-title">Solar-Thermal Coatings: Catching Sunlight, Keeping the Heat</h2>
+<p>A solar water heater is only as good as the dark surface that absorbs the sunlight. This project studied <strong>black nickel selective coatings</strong>, thin films electrodeposited on copper, that absorb most of the sun's energy while giving very little of it back as heat radiation. The aim was a simple, durable and low-cost collector for the communities in Nepal that need hot water most.</p>
+<div class="jump"><a href="#why">Why it matters</a><a href="#physics">The physics</a><a href="#making">Making the coating</a><a href="#heater">The water heater</a><a href="#refs">Reference</a></div>
+</header>
+
+<section id="why">
+<h2>Why it matters</h2>
+<div class="eso-grid two">
+<article class="card">
+<p class="tile-meta">Energy in Nepal</p>
+<h3>Heating with wood has a cost</h3>
+<p>Nepal's energy needs are met mostly by traditional biomass, about 68% of total demand, while modern renewables such as hydropower and solar PV supply only about 3.2% (AEPC, 2019). Burning wood for heating drives deforestation and the loss of plant and animal habitat.</p>
+<div class="stat-row"><div class="stat"><b>68%</b><span>traditional biomass</span></div><div class="stat"><b>3.2%</b><span>modern renewables</span></div></div>
+<p class="note">Share of total energy demand, as cited in the paper.</p>
+</article>
+<article class="card">
+<p class="tile-meta">The opportunity</p>
+<h3>Flat-plate collectors for the mountains</h3>
+<p>Flat-plate solar water heaters are less efficient than evacuated-tube collectors, but they are more reliable, easier to maintain and last longer, which suits high mountain villages without reliable electricity. They heat water to about 30&ndash;80 &deg;C, ideal for bathing and sanitation.</p>
+<p>Locally made heaters used black paint as the absorber, which limits both efficiency and lifetime. A better coating is the most direct way to improve them.</p>
+</article>
+</div>
+</section>
+
+<section id="physics">
+<h2>The physics of a selective absorber</h2>
+<div class="eso-grid two">
+<article class="card">
+<h3>Absorb short wavelengths, reflect long ones</h3>
+<p>Sunlight arrives mostly between 0.3 and 2.5 &micro;m (ultraviolet, visible and near-infrared). A warm collector radiates its heat at much longer wavelengths, in the mid-infrared beyond 2.5 &micro;m. The two bands barely overlap, so one surface can treat them differently.</p>
+<ul>
+<li><strong>Black paint</strong> absorbs sunlight well but also emits strongly above 2.5 &micro;m, so it can lose about half or more of the absorbed energy as radiation.</li>
+<li>A <strong>selective</strong> surface absorbs strongly below 2.5 &micro;m and reflects strongly above it. High mid-infrared reflectance means low emittance, so the heat stays in the collector.</li>
+</ul>
+</article>
+<article class="card">
+<h3>The ideal selective surface</h3>
+<svg class="diagram" viewBox="0 0 520 300" role="img" aria-label="Schematic: solar spectrum between 0.3 and 2.5 micrometres, thermal emission of a warm plate beyond 2.5 micrometres, and an ideal selective absorber whose reflectance steps from near zero to near one at 2.5 micrometres.">
+<defs><linearGradient id="sun" x1="0" x2="1"><stop offset="0" stop-color="#7b1fa2" stop-opacity=".55"/><stop offset=".35" stop-color="#1565c0" stop-opacity=".55"/><stop offset=".7" stop-color="#2e7d32" stop-opacity=".55"/><stop offset="1" stop-color="#c62828" stop-opacity=".55"/></linearGradient></defs>
+<g font-family="Source Sans 3, sans-serif" font-size="12" fill="currentColor">
+<line x1="50" y1="240" x2="500" y2="240" stroke="currentColor" stroke-opacity=".6"/>
+<line x1="50" y1="30" x2="50" y2="240" stroke="currentColor" stroke-opacity=".6"/>
+<path d="M60 238 C 80 120, 100 50, 130 60 C 165 72, 200 150, 230 205 C 245 228, 255 236, 262 238 Z" fill="url(#sun)"/>
+<text x="140" y="44" text-anchor="middle" font-weight="700">Sunlight</text>
+<path d="M290 238 C 320 200, 345 120, 375 115 C 410 110, 450 190, 495 230 L 495 238 Z" fill="#ef6c00" fill-opacity=".35" stroke="#ef6c00"/>
+<text x="385" y="100" text-anchor="middle" font-weight="700">Heat radiated by a warm plate</text>
+<line x1="270" y1="26" x2="270" y2="240" stroke="currentColor" stroke-dasharray="5 4"/>
+<text x="270" y="256" text-anchor="middle" font-weight="700">2.5 &#181;m</text>
+<polyline points="56,224 262,224 278,58 498,58" fill="none" stroke="#1b7f4d" stroke-width="4"/>
+<text x="160" y="216" text-anchor="middle" fill="#1b7f4d" font-weight="700">low reflectance: absorb</text>
+<text x="388" y="50" text-anchor="middle" fill="#1b7f4d" font-weight="700">high reflectance: low emittance</text>
+<text x="60" y="256">0.3</text><text x="490" y="256" text-anchor="end">15</text>
+<text x="275" y="282" text-anchor="middle">Wavelength (&#181;m, schematic)</text>
+<text x="20" y="135" transform="rotate(-90 20 135)" text-anchor="middle">Intensity / reflectance</text>
+</g></svg>
+<p class="note">Schematic drawn for this page; curve shapes are illustrative.</p>
+</article>
+</div>
+
+<div class="eso-grid two">
+<article class="card">
+<h3>Two numbers describe a coating</h3>
+<p><strong>Solar absorptance, &alpha;</strong>, is the fraction of incoming sunlight absorbed, found by weighting (1 &minus; reflectance) with the solar spectrum from 0.3 to 2.5 &micro;m.</p>
+<p><strong>Thermal emittance, &epsilon;</strong>, is how strongly the surface radiates heat compared with a black body, found by weighting (1 &minus; reflectance) with black-body radiation from 2.5 to 15 &micro;m.</p>
+<p class="eq">Selectivity = &alpha; / &epsilon;</p>
+<p>A good absorber has &alpha; close to 1 and &epsilon; close to 0. Emittance is especially sensitive to the thickness of the film, so thickness has to be controlled carefully.</p>
+</article>
+<article class="card">
+<h3>The energy balance of the plate</h3>
+<p>Per unit area, the plate gains the absorbed sunlight and loses heat by radiation to its glass enclosure:</p>
+<p class="eq">&eta; = [ I&alpha; &minus; &epsilon;&sigma;(T<sub>p</sub><sup>4</sup> &minus; T<sub>w</sub><sup>4</sup>) ] / I</p>
+<p>Here I is the solar irradiance, &sigma; the Stefan&ndash;Boltzmann constant, T<sub>p</sub> the plate temperature and T<sub>w</sub> the enclosure temperature. Because the loss term grows with T<sup>4</sup>, lowering &epsilon; matters more and more as the plate gets hotter.</p>
+</article>
+</div>
+
+<article class="card wide">
+<p class="tile-meta">Choosing a material</p>
+<h3>Why black nickel?</h3>
+<p>Electroplated black chrome is the classic selective absorber, but its plating bath is toxic and the process is energy-intensive. The alternatives include semiconductor&ndash;dielectric composites, metal&ndash;dielectric cermets and nitrided titanium oxide:</p>
+<div class="chips"><span>Black chrome</span><span>PbS, CoS composites</span><span>Black nickel: Ni&ndash;NiO<sub>x</sub></span><span>Black nickel: NiS&ndash;ZnS</span><span>Ni&ndash;Al<sub>2</sub>O<sub>3</sub> cermet</span><span>TiN<sub>x</sub>O<sub>y</sub></span></div>
+<p>TiN<sub>x</sub>O<sub>y</sub> and black nickel both respond well to light, are stable and are environmentally friendly. TiN<sub>x</sub>O<sub>y</sub> needs state-of-the-art sputtering equipment, while black nickel can be made by simple electrodeposition, which makes it practical to produce locally. Its weak point is long-term environmental stability, which is why the coating conditions matter so much.</p>
+</article>
+</section>
+
+<section id="making">
+<h2>Making the coating</h2>
+<div class="flow">
+<div class="step"><span class="num">1</span><h3>Prepare copper</h3><p>Copper sheets and tubes were roughened with emery paper and cleaned in KOH, water, dilute H<sub>2</sub>SO<sub>4</sub> and water.</p></div>
+<div class="step"><span class="num">2</span><h3>Bright nickel</h3><p>A bright nickel undercoat about 10 &micro;m thick, plated with a nickel anode, helps the black layer form well and last longer.</p></div>
+<div class="step"><span class="num">3</span><h3>Black nickel</h3><p>NiS&ndash;ZnS deposited from a bath first formulated for NASA by Peterson and Lin, using a lead anode.</p></div>
+<div class="step"><span class="num">4</span><h3>Heat treat</h3><p>Rinsed, dried at room temperature and annealed at 200 &deg;C for one hour.</p></div>
+<div class="step"><span class="num">5</span><h3>Characterize</h3><p>Reflectance from 0.28 to 16 &micro;m, X-ray diffraction, electron microscopy and photo-thermal tests in sunlight.</p></div>
+</div>
+
+<div class="eso-grid two">
+<article class="card">
+<h3>The coating stack</h3>
+<svg class="diagram" viewBox="0 0 520 240" role="img" aria-label="Coating stack: sunlight enters a black nickel NiS-ZnS layer on a bright nickel undercoat on a copper substrate; mid-infrared heat radiation is reflected back.">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f9a825"/></marker>
+<marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ef6c00"/></marker></defs>
+<g font-family="Source Sans 3, sans-serif" font-size="13" fill="currentColor">
+<rect x="40" y="96" width="300" height="34" fill="#212121" stroke="#9e9e9e"/>
+<rect x="40" y="130" width="300" height="30" fill="#cfd8dc"/>
+<rect x="40" y="160" width="300" height="56" fill="#c77c48"/>
+<text x="356" y="118" font-weight="700">Black nickel (NiS&#8211;ZnS)</text>
+<text x="356" y="150" font-weight="700">Bright nickel, ~10 &#181;m</text>
+<text x="356" y="194" font-weight="700">Copper sheet or tube</text>
+<line x1="90" y1="20" x2="130" y2="100" stroke="#f9a825" stroke-width="3" marker-end="url(#ar3)"/>
+<line x1="140" y1="20" x2="180" y2="100" stroke="#f9a825" stroke-width="3" marker-end="url(#ar3)"/>
+<text x="70" y="16" font-weight="700">Sunlight absorbed</text>
+<path d="M250 112 L 270 60 L 290 112" fill="none" stroke="#ef6c00" stroke-width="3" stroke-dasharray="5 4"/>
+<line x1="270" y1="60" x2="300" y2="22" stroke="#ef6c00" stroke-width="3" marker-end="url(#ar4)"/>
+<text x="232" y="16" font-weight="700">Little heat re-radiated</text>
+<text x="190" y="234" text-anchor="middle" font-size="12">Heat flows into the copper and on to the water</text>
+</g></svg>
+<p class="note">Schematic drawn for this page; layer thicknesses not to scale.</p>
+</article>
+<article class="card">
+<h3>The knobs that control quality</h3>
+<p>Electrodeposition quality depends on a few process conditions, and each one was varied systematically:</p>
+<div class="chips"><span>Bath pH</span><span>Bath temperature</span><span>Current density, 2&ndash;10 mA/cm<sup>2</sup></span><span>Deposition time, 5&ndash;13 min</span><span>Film thickness</span><span>Flat sheet vs. tube</span></div>
+<p>Earlier work with nickel chloride baths needed temperatures of 25&ndash;65 &deg;C. A goal here was to show that good coatings can be made <strong>near room temperature</strong>. Each of the 25 combinations of current and time was made twice to check reproducibility.</p>
+</article>
+</div>
+</section>
+
+<section id="heater">
+<h2>From coating to water heater</h2>
+<div class="eso-grid two">
+<article class="card">
+<h3>A prototype on the roof</h3>
+<p>A prototype flat-plate solar water heater of about one square foot was built from black-nickel-coated copper tubes pressed into corrugated copper sheets, set in an aluminum frame under 8 mm glass and insulated with glass wool at the back.</p>
+<p>An identical system with a commercial black-paint absorber served as the benchmark. Both were mounted on the roof of the Technical Training Center at Kathmandu University in Dhulikhel, facing south at about 45&deg;, each connected to its own raised storage tank.</p>
+</article>
+<article class="card">
+<h3>Thermosiphon and efficiency</h3>
+<p>The tanks sit above the collectors, so the heaters work by <strong>thermosiphon</strong>: warm water rises to the tank and cooler water sinks back to the collector without a pump, which suits places without reliable power.</p>
+<p>The collector efficiency compares the heat carried away by the water with the sunlight falling on the collector:</p>
+<p class="eq">&eta; = &#7745;C<sub>p</sub>(T<sub>o</sub> &minus; T<sub>i</sub>) / (A G)</p>
+<p class="note">&#7745; is the water flow rate, C<sub>p</sub> its specific heat, T<sub>i</sub> and T<sub>o</sub> the inlet and outlet temperatures, A the collector area and G the solar irradiance. Water temperatures were logged with calibrated Pt-100 sensors.</p>
+</article>
+</div>
+
+<article class="card wide">
+<p class="tile-meta">Inspiration</p>
+<h3>Where heat transport begins</h3>
+<p>This project asked a simple question with a lot of physics behind it: how does a material absorb energy, how does it lose it, and how can the structure of a thin film be tuned to control both? The same questions about how materials take in, hold and carry heat run through the later work on <a href="uhtc-carbides.html">high-temperature ceramics and carbides</a> and on <a href="eso-mlip.html">thermal transport in entropy-stabilized oxides</a>.</p>
+</article>
+</section>
+
+<section id="refs">
+<h2>Reference</h2>
+<ol class="refs">
+<li>Kafle, B. P., Basnet, B., <strong>Timalsina, B.</strong>, Deo, A., Malla, T. N., Acharya, N., and Adhikari, A. &ldquo;Optical, structural and thermal performances of black nickel selective coatings for solar thermal collectors.&rdquo; <em>Solar Energy</em> 234, 262&ndash;274 (2022). <a href="https://doi.org/10.1016/j.solener.2022.01.042">doi:10.1016/j.solener.2022.01.042</a></li>
+</ol>
+<p class="note">This page summarizes the background and methods of the article; for the measured results, see the paper. The diagrams were drawn for this site, and no figures from the article are reproduced.</p>
+</section>
+
+<p class="back"><a href="research.html">&larr; Back to Research</a></p>
+</div></body></html>
