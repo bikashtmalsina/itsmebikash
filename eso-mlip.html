@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entropy-Stabilized Oxides and MLIP | Bikash Timalsina</title>
+<meta name="description" content="How a neuroevolution machine-learning potential was built for the entropy-stabilized oxide MgCoNiCuZnO5 (J14), and what it reveals about lattice distortion, mechanical properties and thermal transport.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="preload" as="image" href="banner.jpg"><link rel="stylesheet" href="style.css"><script src="nav.js" defer></script></head><body>
+<div class="banner"></div>
+<div class="avatar"><img src="avatar.jpg" alt="Bikash Timalsina"></div>
+<h1>Bikash Timalsina</h1>
+<div class="wrap eso">
+<nav><a href="index.html">Home</a><a href="research.html" class=active>Research</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></nav>
+
+<p class="back"><a href="research.html">&larr; Back to Research</a></p>
+
+<header class="eso-hero">
+<p class="tile-meta">University of Virginia &middot; Research project</p>
+<h2 class="eso-title">Entropy-Stabilized Oxides and Machine-Learning Potentials</h2>
+<p>MgCoNiCuZnO<sub>5</sub>, known as <strong>J14</strong>, is a rock-salt oxide in which five different cations (Mg, Co, Ni, Cu and Zn) share one sublattice. That chemical disorder distorts the lattice and gives J14 an unusually low, weakly temperature-dependent thermal conductivity. To simulate it at the scale of thousands of atoms with near-DFT accuracy, a <strong>neuroevolution potential (NEP)</strong> was developed and then used to study lattice distortion, high-temperature deformation and heat transport.</p>
+<div class="jump"><a href="#build">1 &middot; Building the NEP</a><a href="#validate">2 &middot; Validation</a><a href="#properties">3 &middot; Properties</a><a href="#refs">Papers</a></div>
+</header>
+
+<section id="build">
+<h2>1 &middot; How the neuroevolution potential was built</h2>
+<p class="src">Based on B. Timalsina, H. G. Nguyen and K. Esfarjani, <em>J. Appl. Phys.</em> <strong>136</strong>, 155109 (2024).</p>
+
+<div class="flow">
+<div class="step"><span class="num">1</span><h3>Sample structures</h3><p>Special quasi-random structures (SQS) of all 35 five-cation compositions in 16-atom 2&times;1&times;1 cells, two SQS per composition, with thermal displacements at 800, 1375 and 1675 K.</p></div>
+<div class="step"><span class="num">2</span><h3>Label with DFT</h3><p>VASP, PAW, GGA-PBE, 520 eV cutoff, 10<sup>&minus;6</sup> eV convergence. Each structure gives a reference energy, forces and virial.</p></div>
+<div class="step"><span class="num">3</span><h3>Describe atoms</h3><p>Radial (8.4 &Aring; cutoff) and angular (3.9 &Aring; cutoff) descriptors built from Chebyshev basis functions and spherical harmonics: 61 inputs per atom.</p></div>
+<div class="step"><span class="num">4</span><h3>Train by evolution</h3><p>A 61&ndash;60&ndash;1 neural network (13,609 parameters) optimized with the separable natural evolution strategy (SNES) for about 2&times;10<sup>6</sup> generations.</p></div>
+<div class="step"><span class="num">5</span><h3>Test and validate</h3><p>Parity against held-out DFT data, smooth potential-energy surfaces, and energy&ndash;volume curves of MgO and NiO.</p></div>
+</div>
+
+<div class="eso-grid two">
+<article class="card">
+<h3>The training dataset: 8,888 DFT structures</h3>
+<p>The data covers chemical disorder, thermal motion and large strains, plus simpler binary and ternary oxides.</p>
+<div class="bars">
+<div class="bar"><span class="lab">Five-cation SQS, thermal displacements<br><small>2&times;1&times;1 cells (16 atoms)</small></span><span class="track"><span class="fill" style="width:100%"></span></span><b>7,758</b></div>
+<div class="bar"><span class="lab">Binary oxides MgO, ZnO, NiO, CuO, CoO<br><small>100 displaced cells each</small></span><span class="track"><span class="fill" style="width:6.4%"></span></span><b>500</b></div>
+<div class="bar"><span class="lab">Strained large cells, &minus;12% to +12%<br><small>4&times;2&times;2 cells; xx, yy, zz, yz, xz, xy</small></span><span class="track"><span class="fill" style="width:4.3%"></span></span><b>330</b></div>
+<div class="bar"><span class="lab">All 10 ternary oxides at 25/75, 50/50, 75/25<br><small>2&times;2&times;2 cells (64 atoms)</small></span><span class="track"><span class="fill" style="width:3.9%"></span></span><b>300</b></div>
+</div>
+<p class="note">Split: <strong>7,822</strong> structures for training and <strong>1,066</strong> for testing.</p>
+</article>
+
+<article class="card">
+<h3>The NEP model</h3>
+<svg class="diagram" viewBox="0 0 520 300" role="img" aria-label="NEP architecture: 11 radial and 50 angular descriptor components feed 60 hidden tanh neurons, which output a site energy; site energies are summed to give the total energy.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b7f4d"/></marker>
+<linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#1565c0"/><stop offset="1" stop-color="#1b7f4d"/></linearGradient></defs>
+<g font-family="Source Sans 3, sans-serif" font-size="13" fill="currentColor">
+<rect x="8" y="34" width="120" height="96" rx="14" fill="#1565c0" fill-opacity=".12" stroke="#1565c0"/>
+<text x="68" y="62" text-anchor="middle" font-weight="700">Radial</text><text x="68" y="80" text-anchor="middle">11 components</text><text x="68" y="98" text-anchor="middle">cutoff 8.4 &#197;</text><text x="68" y="116" text-anchor="middle">n<tspan font-size="10" dy="3">max</tspan><tspan dy="-3"> = 10</tspan></text>
+<rect x="8" y="150" width="120" height="110" rx="14" fill="#1565c0" fill-opacity=".12" stroke="#1565c0"/>
+<text x="68" y="176" text-anchor="middle" font-weight="700">Angular</text><text x="68" y="194" text-anchor="middle">50 components</text><text x="68" y="212" text-anchor="middle">cutoff 3.9 &#197;</text><text x="68" y="230" text-anchor="middle">3- and 4-body</text><text x="68" y="248" text-anchor="middle">l<tspan font-size="10" dy="3">max</tspan><tspan dy="-3"> = 4, 2</tspan></text>
+<text x="68" y="20" text-anchor="middle" font-weight="700">Descriptor q (61)</text>
+<line x1="132" y1="147" x2="186" y2="147" stroke="#1b7f4d" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="192" y="34" width="120" height="226" rx="14" fill="#1b7f4d" fill-opacity=".12" stroke="#1b7f4d"/>
+<text x="252" y="20" text-anchor="middle" font-weight="700">Hidden layer</text>
+<g fill="url(#g1)"><circle cx="252" cy="62" r="9"/><circle cx="252" cy="90" r="9"/><circle cx="252" cy="118" r="9"/><circle cx="252" cy="146" r="9"/><circle cx="252" cy="174" r="9"/></g>
+<text x="252" y="206" text-anchor="middle">&#8942;</text><text x="252" y="230" text-anchor="middle">60 neurons</text><text x="252" y="248" text-anchor="middle">tanh</text>
+<line x1="316" y1="147" x2="366" y2="147" stroke="#1b7f4d" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="372" y="104" width="140" height="86" rx="14" fill="url(#g1)"/>
+<g fill="#fff" text-anchor="middle"><text x="442" y="134" font-weight="700">Site energy U<tspan font-size="10" dy="3">i</tspan></text><text x="442" y="156">sum over atoms</text><text x="442" y="176" font-weight="700">&#8594; total energy</text></g>
+<text x="442" y="224" text-anchor="middle">Trained on DFT</text><text x="442" y="242" text-anchor="middle">energies, forces</text><text x="442" y="260" text-anchor="middle">and virials</text>
+</g></svg>
+<p class="eq">L = &lambda;<sub>1</sub>L<sub>1</sub> + &lambda;<sub>2</sub>L<sub>2</sub> + &lambda;<sub>e</sub>&Delta;U + &lambda;<sub>f</sub>&Delta;F + &lambda;<sub>v</sub>&Delta;W</p>
+<p class="note">The loss adds L1 and L2 regularization (&lambda;<sub>1</sub> = &lambda;<sub>2</sub> = 0.05) to the energy, force and virial errors (&lambda;<sub>e</sub> = &lambda;<sub>f</sub> = &lambda;<sub>v</sub> = 1). Population 200, batch 400. Training to 100,000 generations took 16 GPU-hours on one NVIDIA RTX 4070 Ti.</p>
+</article>
+</div>
+
+<div class="eso-grid two">
+<figure class="card fig">
+<img src="eso/jap24-fig1.jpg" alt="NEP loss curves versus generation and parity plots of NEP versus DFT energy, force and virial" loading="lazy">
+<figcaption>(a) Loss functions versus generation; (b&ndash;d) NEP versus DFT energy, force and virial for the training and test sets. <span class="credit">Fig. 1 of Timalsina <em>et al.</em>, J. Appl. Phys. 136, 155109 (2024), CC BY 4.0.</span></figcaption>
+</figure>
+<article class="card">
+<h3>Accuracy against DFT</h3>
+<table class="rmse">
+<thead><tr><th>RMSE</th><th>Training</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td>Energy</td><td>5.60 meV/atom</td><td>5.77 meV/atom</td></tr>
+<tr><td>Force</td><td>97.90 meV/&Aring;</td><td>98.51 meV/&Aring;</td></tr>
+<tr><td>Virial</td><td>45.67 meV/atom</td><td>45.82 meV/atom</td></tr>
+</tbody></table>
+<p>Training and test errors are almost identical, and the parity plots show NEP predictions in agreement with DFT. Training past 100,000 generations improved the energy only slightly (0.27 meV/atom) but the force by about 12 meV/&Aring;, which is why training was continued to about 2&times;10<sup>6</sup> generations even though it cost 15 times more.</p>
+</article>
+</div>
+</section>
+
+<section id="validate">
+<h2>2 &middot; Checking that the potential behaves physically</h2>
+<div class="eso-grid two">
+<figure class="card fig">
+<img src="eso/jap24-fig2.jpg" alt="Potential energy versus displacement for Co, Ni, Cu, Zn, Mg and O atoms in J14" loading="lazy">
+<figcaption>Energy as single atoms are displaced by &plusmn;1 &Aring; along x in a relaxed 5&times;5&times;5 J14 cell. Every cation has a single smooth minimum; one oxygen site shows a double well (0.18 and 0.34 &Aring;). <span class="credit">Fig. 2 of Timalsina <em>et al.</em>, J. Appl. Phys. 136, 155109 (2024), CC BY 4.0.</span></figcaption>
+</figure>
+<figure class="card fig">
+<img src="eso/jap24-fig3.jpg" alt="Energy-volume curves of MgO and NiO from DFT and NEP" loading="lazy">
+<figcaption>Energy&ndash;volume curves of the binary oxides MgO and NiO, fitted with a third-order Birch&ndash;Murnaghan equation. Bulk modulus, DFT vs NEP: MgO 149.53 vs 161.07 GPa; NiO 182.51 vs 172.47 GPa. <span class="credit">Fig. 3 of Timalsina <em>et al.</em>, J. Appl. Phys. 136, 155109 (2024), CC BY 4.0.</span></figcaption>
+</figure>
+</div>
+<figure class="card fig wide">
+<img src="eso/mrs-fig1.jpg" alt="Metal-oxygen radial distribution functions of J14 from NEP, AIMD and experimental total scattering and EXAFS" loading="lazy">
+<figcaption>Metal&ndash;oxygen pair distributions at 300 K from the NEP compared with ab initio MD and experimental neutron total scattering and EXAFS models. The NEP reproduces the measured peak positions and widths, including the asymmetric Cu&ndash;O shoulder linked to Jahn&ndash;Teller distortion. <span class="credit">Fig. 1 of Timalsina and Esfarjani, MRS Communications (2026), CC BY 4.0.</span></figcaption>
+</figure>
+</section>
+
+<section id="properties">
+<h2>3 &middot; What the potential reveals about J14</h2>
+
+<div class="eso-grid two">
+<article class="card">
+<p class="tile-meta">Lattice distortion &middot; J. Appl. Phys. 2024</p>
+<h3>Oxygen distorts the most</h3>
+<p>Molecular dynamics from 10 to 800 K shows that oxygen atoms sit farther from their ideal rock-salt sites than any cation, in agreement with experiment. At 300 K the average distortion is about 0.21 &Aring; for the cations and 0.30 &Aring; for oxygen.</p>
+<p>Distortion grows up to about 300 K and then saturates near 0.2 &Aring; for the cations. Sites with the smallest distortion keep moving more as temperature rises, while sites with the largest distortion relax back, and the two effects balance.</p>
+</article>
+<figure class="card fig">
+<img src="eso/jap24-fig4.jpg" alt="Average lattice distortion of transition metals and oxygen from 10 to 800 K" loading="lazy">
+<figcaption>Average distortion of each cation (top) and oxygen (bottom); bars show the smallest and largest site distortion. <span class="credit">Fig. 4 of Timalsina <em>et al.</em>, J. Appl. Phys. 136, 155109 (2024), CC BY 4.0.</span></figcaption>
+</figure>
+</div>
+
+<div class="eso-grid two">
+<article class="card">
+<p class="tile-meta">High-temperature deformation &middot; J. Appl. Phys. 2024</p>
+<h3>J14 softens linearly with temperature</h3>
+<p>Tensile strain up to 12% was applied along x, y and z of a 5&times;5&times;5 cell at 10, 300, 600 and 900 K. Elastic constants, bulk modulus and ultimate tensile strength all fall linearly as temperature rises, and C<sub>11</sub> falls faster than C<sub>12</sub>.</p>
+<svg class="diagram chart" viewBox="0 0 520 300" role="img" aria-label="Line chart of C11, C12 and bulk modulus versus temperature from Table III">
+<g font-family="Source Sans 3, sans-serif" font-size="12" fill="currentColor">
+<g stroke="currentColor" stroke-opacity=".18"><line x1="60" y1="60" x2="490" y2="60"/><line x1="60" y1="140" x2="490" y2="140"/><line x1="60" y1="220" x2="490" y2="220"/></g>
+<line x1="60" y1="260" x2="490" y2="260" stroke="currentColor" stroke-opacity=".5"/>
+<g text-anchor="end"><text x="52" y="64">300</text><text x="52" y="144">200</text><text x="52" y="224">100</text></g>
+<g text-anchor="middle"><text x="60" y="278">10</text><text x="200" y="278">300</text><text x="345" y="278">600</text><text x="490" y="278">900</text><text x="275" y="296">Temperature (K)</text></g>
+<text x="16" y="150" transform="rotate(-90 16 150)" text-anchor="middle">GPa</text>
+<polyline points="60,36 200,60 345,90 490,123" fill="none" stroke="#1565c0" stroke-width="3"/>
+<polyline points="60,152 200,164 345,181 490,198" fill="none" stroke="#7b1fa2" stroke-width="3"/>
+<polyline points="60,209 200,217 345,226 490,236" fill="none" stroke="#1b7f4d" stroke-width="3"/>
+<g fill="#1565c0"><circle cx="60" cy="36" r="4"/><circle cx="200" cy="60" r="4"/><circle cx="345" cy="90" r="4"/><circle cx="490" cy="123" r="4"/></g>
+<g fill="#7b1fa2"><circle cx="60" cy="152" r="4"/><circle cx="200" cy="164" r="4"/><circle cx="345" cy="181" r="4"/><circle cx="490" cy="198" r="4"/></g>
+<g fill="#1b7f4d"><circle cx="60" cy="209" r="4"/><circle cx="200" cy="217" r="4"/><circle cx="345" cy="226" r="4"/><circle cx="490" cy="236" r="4"/></g>
+<text x="72" y="24" fill="#1565c0" font-weight="700">C11: 330 &#8594; 221 GPa</text>
+<text x="72" y="133" fill="#7b1fa2" font-weight="700">Bulk modulus: 186 &#8594; 127 GPa</text>
+<text x="72" y="248" fill="#1b7f4d" font-weight="700">C12: 113 &#8594; 80 GPa</text>
+</g></svg>
+<p class="note">Values from Table III of the 2024 paper. The lattice constant grows from 4.25 &Aring; at 10 K to 4.33 &Aring; at 900 K.</p>
+</article>
+<figure class="card fig">
+<img src="eso/jap24-fig7.jpg" alt="Stress-strain curves of J14 at several temperatures with ultimate tensile strength inset" loading="lazy">
+<figcaption>Stress&ndash;strain response along x, y and z at different temperatures; the inset shows the ultimate tensile strength decreasing linearly. At higher temperatures, J14 breaks at smaller strains. <span class="credit">Fig. 7 of Timalsina <em>et al.</em>, J. Appl. Phys. 136, 155109 (2024), CC BY 4.0.</span></figcaption>
+</figure>
+</div>
+
+<div class="eso-grid two">
+<figure class="card fig">
+<img src="eso/jap26-fig8.jpg" alt="Lattice thermal conductivity of J14, 30%-Zn and 30%-Ni compared with experiment" loading="lazy">
+<figcaption>Lattice thermal conductivity of J14, 30%-Zn and 30%-Ni, compared with available experimental data. <span class="credit">Fig. 8 of Timalsina <em>et al.</em>, J. Appl. Phys. 139, 025105 (2026), CC BY 4.0.</span></figcaption>
+</figure>
+<article class="card">
+<p class="tile-meta">Thermal transport &middot; J. Appl. Phys. 2026</p>
+<h3>Low thermal conductivity, close to experiment</h3>
+<p>Using homogeneous non-equilibrium MD (HNEMD) in GPUMD on an 8,000-atom cell, the lattice thermal conductivity of J14 drops only slightly with temperature:</p>
+<div class="stat-row"><div class="stat"><b>2.60 &plusmn; 0.20</b><span>W m<sup>&minus;1</sup> K<sup>&minus;1</sup> at 300 K</span></div><div class="stat"><b>2.07 &plusmn; 0.05</b><span>W m<sup>&minus;1</sup> K<sup>&minus;1</sup> at 900 K</span></div></div>
+<p>This agrees with measured values. The decrease with temperature comes from shorter mean free paths of propagons, the phonon-like vibrations that still travel through the disordered lattice.</p>
+</article>
+</div>
+
+<div class="eso-grid two">
+<article class="card">
+<p class="tile-meta">Phonons in a disordered crystal &middot; MRS Communications 2026</p>
+<h3>Propagating phonons survive only below about 5 THz</h3>
+<ul>
+<li>Clear phonon branches exist at low frequency, but above about 5 THz the modes are smeared across the Brillouin zone.</li>
+<li>The longest phonon lifetime is about 7 ps, much shorter than the tens of picoseconds typical of ordered rock-salt MgO.</li>
+<li>Propagating phonons carry about 45&ndash;55% of the heat; diffusons and locons carry the rest.</li>
+<li>Half of the conductivity comes from modes below 4.95, 5.26 and 5.54 THz at 300, 600 and 900 K.</li>
+</ul>
+</article>
+<figure class="card fig">
+<img src="eso/mrs-fig2.jpg" alt="Spectral function, phonon lifetime and linewidth, spectral thermal conductivity and mean free path of J14" loading="lazy">
+<figcaption>(a) Broadened phonon dispersion; (b) lifetime and linewidth of propagating phonons; (c) frequency-resolved thermal conductivity; (d) mean free path versus frequency. <span class="credit">Fig. 2 of Timalsina and Esfarjani, MRS Communications (2026), CC BY 4.0.</span></figcaption>
+</figure>
+</div>
+
+<article class="card tune">
+<p class="tile-meta">Tuning distortion by composition &middot; J. Appl. Phys. 2026 and MRS Communications 2026</p>
+<h3>Less distortion, more heat flow</h3>
+<p>Among the cations, Ni distorts the least and Zn the most. Starting from the same J14 structure, 30% of the Zn was replaced by Ni (<strong>30%-Ni</strong>, Mg<sub>0.2</sub>Co<sub>0.2</sub>Ni<sub>0.26</sub>Cu<sub>0.2</sub>Zn<sub>0.14</sub>O), or 30% of the Ni by Zn (<strong>30%-Zn</strong>, Mg<sub>0.2</sub>Co<sub>0.2</sub>Ni<sub>0.14</sub>Cu<sub>0.2</sub>Zn<sub>0.26</sub>O).</p>
+<div class="kbars" role="img" aria-label="Room-temperature thermal conductivity: 30%-Zn 2.54, J14 2.60, 30%-Ni 2.77 W per metre-kelvin">
+<div class="kb"><span>30%-Zn <small>more distorted</small></span><span class="track"><span class="fill zn" style="width:84.7%"></span></span><b>2.54</b></div>
+<div class="kb"><span>J14 <small>equimolar</small></span><span class="track"><span class="fill" style="width:86.7%"></span></span><b>2.60</b></div>
+<div class="kb"><span>30%-Ni <small>less distorted</small></span><span class="track"><span class="fill ni" style="width:92.3%"></span></span><b>2.77</b></div>
+<p class="note">Room-temperature lattice thermal conductivity, W m<sup>&minus;1</sup> K<sup>&minus;1</sup> (each &plusmn; 0.20), from the 2026 J. Appl. Phys. abstract. Bars drawn on a 0&ndash;3 scale.</p>
+</div>
+<div class="eso-grid two flat">
+<div><p>Adding Zn raises the share of soft Zn&ndash;O bonds, which relax strongly and scatter phonons, especially between about 3 and 5 THz. Adding Ni stiffens the cation&ndash;cation bonding and raises the conductivity between about 2 and 5 THz. Mean free paths are longer in the less distorted 30%-Ni and shorter in 30%-Zn.</p>
+<p>The conclusion of the MRS Communications letter is that <strong>lattice distortion, resolved element by element, works as a descriptor of thermal conductivity</strong> in entropy-stabilized oxides, a handle for designing oxides with tailored heat transport.</p></div>
+<figure class="fig"><img src="eso/mrs-fig3.jpg" alt="Lattice distortion, effective spring constants, spectral conductivity and mean free path of J14, 30%-Ni and 30%-Zn at 300 K" loading="lazy">
+<figcaption>(a) Lattice distortion, (b) effective spring constants, (c) spectral conductivity and (d) mean free path of J14, 30%-Ni and 30%-Zn at 300 K. <span class="credit">Fig. 3 of Timalsina and Esfarjani, MRS Communications (2026), CC BY 4.0.</span></figcaption></figure>
+</div>
+</article>
+</section>
+
+<section id="refs">
+<h2>Papers</h2>
+<ol class="refs">
+<li><strong>Timalsina, B.</strong>, Nguyen, H. G., and Esfarjani, K. &ldquo;Neuroevolution machine learning potential to study high temperature deformation of entropy-stabilized oxide MgNiCoCuZnO<sub>5</sub>.&rdquo; <em>Journal of Applied Physics</em> 136(15), 155109 (2024). <a href="https://doi.org/10.1063/5.0224282">doi:10.1063/5.0224282</a></li>
+<li><strong>Timalsina, B.</strong>, Nguyen, H. G., and Esfarjani, K. &ldquo;Effect of stoichiometry on thermodynamic and thermal transport properties of entropy-stabilized oxide MgCoNiCuZnO<sub>5</sub>.&rdquo; <em>Journal of Applied Physics</em> 139(2), 025105 (2026). <a href="https://doi.org/10.1063/5.0303178">doi:10.1063/5.0303178</a></li>
+<li><strong>Timalsina, B.</strong>, and Esfarjani, K. &ldquo;Lattice distortion-controlled thermal conductivity of entropy-stabilized oxide MgCoNiCuZnO<sub>5</sub>.&rdquo; <em>MRS Communications</em> (2026). <a href="https://doi.org/10.1557/s43579-026-01078-8">doi:10.1557/s43579-026-01078-8</a></li>
+</ol>
+<p class="note">All three articles are open access under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 license</a>. Figures are reproduced unchanged from the articles. The workflow, model and chart diagrams on this page were drawn for this site from the values reported in the papers.</p>
+</section>
+
+<p class="back"><a href="research.html">&larr; Back to Research</a></p>
+</div></body></html>
