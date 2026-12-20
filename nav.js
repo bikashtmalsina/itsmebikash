@@ -2,6 +2,9 @@
 // If anything goes wrong, the browser simply opens the page the normal way.
 (() => {
   let latest = 0;
+  // The page currently shown, without the #section part.
+  const pageOf = (url) => { const u = new URL(url, location.href); return u.origin + u.pathname + u.search; };
+  let current = pageOf(location.href);
 
   async function show(url, addToHistory) {
     const request = ++latest;
@@ -13,7 +16,10 @@
       document.querySelector(".wrap").replaceWith(page.querySelector(".wrap"));
       document.title = page.title;
       if (addToHistory) history.pushState(null, "", url);
-      window.scrollTo(0, 0);
+      current = pageOf(url);
+      const target = new URL(url, location.href).hash;
+      const el = target && document.getElementById(decodeURIComponent(target.slice(1)));
+      if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
     } catch {
       location.assign(url);
     }
@@ -27,5 +33,10 @@
     show(link.href, link.href !== location.href);
   });
 
-  window.addEventListener("popstate", () => show(location.href, false));   // Back and Forward
+  // Back and Forward. Jumping to a #section on the same page also fires this event;
+  // leave those to the browser so it scrolls to the section.
+  window.addEventListener("popstate", () => {
+    if (pageOf(location.href) === current) return;
+    show(location.href, false);
+  });
 })();
