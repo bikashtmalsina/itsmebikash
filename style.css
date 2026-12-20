@@ -124,3 +124,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#0a3574 url
 .refs li{margin-bottom:.7em}
 @media(max-width:860px){.flow{grid-template-columns:1fr 1fr}.step::after{display:none}}
 @media(max-width:760px){.eso-grid.two{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.eso-title{font-size:1.4rem}.bar,.kb{grid-template-columns:1fr auto}.bar .track,.kb .track{grid-column:1/-1;grid-row:2}}
+
+.more-static{margin:10px 0 0;font-weight:700}.more-static a{text-decoration:none}
+.rmse small{color:var(--muted)}

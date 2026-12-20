@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultra-High-Temperature Ceramics and Carbides | Bikash Timalsina</title>
+<meta name="description" content="Interatomic potentials for high-temperature ceramics and carbides: deep potentials for M23C6 transition-metal-rich carbides built with a high-entropy sampling strategy.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="preload" as="image" href="banner.jpg"><link rel="stylesheet" href="style.css"><script src="nav.js" defer></script></head><body>
+<div class="banner"></div>
+<div class="avatar"><img src="avatar.jpg" alt="Bikash Timalsina"></div>
+<h1>Bikash Timalsina</h1>
+<div class="wrap eso">
+<nav><a href="index.html">Home</a><a href="research.html" class=active>Research</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></nav>
+
+<p class="back"><a href="research.html">&larr; Back to Research</a></p>
+
+<header class="eso-hero">
+<p class="tile-meta">Missouri State University &middot; January 2020&ndash;June 2021</p>
+<h2 class="eso-title">Interatomic Potentials for Ultra-High-Temperature Ceramics and Carbides</h2>
+<p>Aerospace components, turbine engines and power plants need materials that stay stable and strong at extreme temperatures. Simulating them with density functional theory (DFT) is accurate but limited to small cells and short times. This work built <strong>interatomic potentials</strong> that carry DFT-level accuracy into large, long molecular-dynamics simulations of high-temperature ceramics and carbides.</p>
+<div class="jump"><a href="#zrb2">ZrB<sub>2</sub> potentials</a><a href="#carbides">Deep potentials for carbides</a><a href="#refs">References</a></div>
+</header>
+
+<section id="zrb2">
+<h2>Zirconium diboride: EAM and RF-MEAM potentials</h2>
+<article class="card">
+<p class="tile-meta">M.S. thesis &middot; Missouri State University, 2021</p>
+<h3>Development of EAM and RF-MEAM interatomic potentials for zirconium diboride</h3>
+<p>Zirconium diboride (ZrB<sub>2</sub>) is an ultra-high-temperature ceramic. The M.S. thesis developed two classical interatomic potentials for it, an embedded-atom method (EAM) potential and a reference-free modified embedded-atom method (RF-MEAM) potential, to study its thermal and mechanical behavior with molecular dynamics. The work was presented at the 2021 APS March Meeting as &ldquo;Development of RF-MEAM interatomic potentials for high temperature diborides.&rdquo;</p>
+<p class="more-static"><a href="https://bearworks.missouristate.edu/cgi/viewcontent.cgi?article=4710&amp;context=theses">Read the thesis (BearWorks, Missouri State University) &rarr;</a></p>
+</article>
+</section>
+
+<section id="carbides">
+<h2>Deep potentials for transition-metal-rich carbides</h2>
+<p class="src">Based on T. McGilvry-James, B. Timalsina, M. M. Mou and R. Sakidja, <em>MRS Advances</em> <strong>7</strong>, 468&ndash;473 (2022).</p>
+
+<div class="eso-grid two">
+<article class="card">
+<p class="tile-meta">Why these carbides</p>
+<h3>The precipitates that hold superalloys together</h3>
+<p>Nickel-based superalloys run turbine engines and power plants, where they slowly deform by creep. Their creep resistance depends on carbide precipitates, often of the M<sub>23</sub>C<sub>6</sub> type, where M is a transition metal such as Cr, Mo, W or Fe. Modeling those precipitates accurately is a step toward predicting creep in the whole alloy.</p>
+<p>Deep-learning potentials (DeepPot-SE) were trained for four binary carbides:</p>
+<div class="chips"><span>Cr<sub>23</sub>C<sub>6</sub></span><span>Fe<sub>23</sub>C<sub>6</sub></span><span>W<sub>23</sub>C<sub>6</sub></span><span>Mo<sub>23</sub>C<sub>6</sub></span><span>(Fe,Cr,Mo,W)<sub>23</sub>C<sub>6</sub> high-entropy carbide</span></div>
+</article>
+<article class="card">
+<p class="tile-meta">The high-entropy sampling strategy</p>
+<h3>Sample as much of phase space as possible</h3>
+<ul>
+<li>DFT molecular dynamics at six temperatures, from 2000 K up to 5000 K, past melting.</li>
+<li>At each temperature the cell volume was scaled up and down, so the data contains both compressed and expanded states.</li>
+<li>Hypothetical M<sub>23</sub>C<sub>6</sub>-prototype structures were added by swapping all metal and carbon positions.</li>
+<li>For the high-entropy carbide, the transition-metal sites were randomized.</li>
+<li>The first frames of each trajectory were dropped, because their energies reflect the random starting velocities.</li>
+</ul>
+</article>
+</div>
+
+<div class="flow">
+<div class="step"><span class="num">1</span><h3>Start structure</h3><p>Crystal data from the Materials Project (mp-723) in 116-atom cells.</p></div>
+<div class="step"><span class="num">2</span><h3>DFT molecular dynamics</h3><p>VASP, NVT with a Nos&eacute;&ndash;Hoover thermostat, 400 eV cutoff, 10<sup>&minus;5</sup> eV convergence, 1&times;1&times;1 k-point grid.</p></div>
+<div class="step"><span class="num">3</span><h3>~32,000 frames per carbide</h3><p>Energies, forces and virials from 2000&ndash;5000 K at many volumes.</p></div>
+<div class="step"><span class="num">4</span><h3>Train DeepPot-SE</h3><p>DeePMD-kit with radial and angular descriptors, 5.8 &Aring; cutoff, five million training steps.</p></div>
+<div class="step"><span class="num">5</span><h3>Predict with MD</h3><p>LAMMPS: elastic constants, thermal expansion, melting, equation of state, polycrystal stability.</p></div>
+</div>
+
+<div class="eso-grid two">
+<article class="card">
+<h3>Training frames by temperature</h3>
+<p>Each carbide was sampled with roughly the same schedule (Table 1 of the paper); Cr<sub>23</sub>C<sub>6</sub> is shown.</p>
+<div class="bars">
+<div class="bar"><span class="lab">5000 K</span><span class="track"><span class="fill" style="width:30%"></span></span><b>~3,000</b></div>
+<div class="bar"><span class="lab">4500 K</span><span class="track"><span class="fill" style="width:38%"></span></span><b>~3,800</b></div>
+<div class="bar"><span class="lab">4000 K</span><span class="track"><span class="fill" style="width:35%"></span></span><b>~3,500</b></div>
+<div class="bar"><span class="lab">3500 K</span><span class="track"><span class="fill" style="width:100%"></span></span><b>~10,000</b></div>
+<div class="bar"><span class="lab">2900 K</span><span class="track"><span class="fill" style="width:100%"></span></span><b>~10,000</b></div>
+<div class="bar"><span class="lab">2000 K</span><span class="track"><span class="fill" style="width:25%"></span></span><b>~2,500</b></div>
+</div>
+<p class="note">Most frames are at 2900 and 3500 K. Every temperature was run at several volumes.</p>
+</article>
+<article class="card">
+<h3>The deep-potential network</h3>
+<svg class="diagram" viewBox="0 0 520 250" role="img" aria-label="DeepPot-SE architecture: atomic environment within 5.8 angstrom feeds an embedding network of 25, 50 and 100 neurons and a fitting network of three layers of 240 neurons, giving atomic energies that sum to the total energy.">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b7f4d"/></marker>
+<linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#1565c0"/><stop offset="1" stop-color="#1b7f4d"/></linearGradient></defs>
+<g font-family="Source Sans 3, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<rect x="6" y="50" width="112" height="140" rx="14" fill="#1565c0" fill-opacity=".12" stroke="#1565c0"/>
+<text x="62" y="36" font-weight="700">Neighbors</text>
+<circle cx="62" cy="120" r="10" fill="url(#g2)"/>
+<circle cx="62" cy="120" r="46" fill="none" stroke="#1565c0" stroke-dasharray="4 4"/>
+<g fill="#1b7f4d"><circle cx="30" cy="96" r="5"/><circle cx="96" cy="104" r="5"/><circle cx="44" cy="156" r="5"/><circle cx="90" cy="148" r="5"/><circle cx="60" cy="80" r="5"/></g>
+<text x="62" y="182">cutoff 5.8 &#197;</text>
+<line x1="122" y1="120" x2="152" y2="120" stroke="#1b7f4d" stroke-width="2" marker-end="url(#ar2)"/>
+<rect x="158" y="50" width="104" height="140" rx="14" fill="#1b7f4d" fill-opacity=".12" stroke="#1b7f4d"/>
+<text x="210" y="36" font-weight="700">Embedding net</text>
+<g fill="url(#g2)"><rect x="176" y="74" width="68" height="20" rx="6"/><rect x="176" y="104" width="68" height="20" rx="6"/><rect x="176" y="134" width="68" height="20" rx="6"/></g>
+<g fill="#fff" font-size="12" font-weight="700"><text x="210" y="88">25</text><text x="210" y="118">50</text><text x="210" y="148">100</text></g>
+<text x="210" y="178">neurons per layer</text>
+<line x1="266" y1="120" x2="296" y2="120" stroke="#1b7f4d" stroke-width="2" marker-end="url(#ar2)"/>
+<rect x="302" y="50" width="104" height="140" rx="14" fill="#1b7f4d" fill-opacity=".12" stroke="#1b7f4d"/>
+<text x="354" y="36" font-weight="700">Fitting net</text>
+<g fill="url(#g2)"><rect x="320" y="74" width="68" height="20" rx="6"/><rect x="320" y="104" width="68" height="20" rx="6"/><rect x="320" y="134" width="68" height="20" rx="6"/></g>
+<g fill="#fff" font-size="12" font-weight="700"><text x="354" y="88">240</text><text x="354" y="118">240</text><text x="354" y="148">240</text></g>
+<text x="354" y="178">neurons per layer</text>
+<line x1="410" y1="120" x2="434" y2="120" stroke="#1b7f4d" stroke-width="2" marker-end="url(#ar2)"/>
+<rect x="440" y="84" width="76" height="72" rx="14" fill="url(#g2)"/>
+<g fill="#fff" font-weight="700"><text x="478" y="114">Atomic</text><text x="478" y="132">energy</text></g>
+<text x="260" y="222">Loss prefactors (start &#8594; end): energy 0.02 &#8594; 1, force 1000 &#8594; 1, virial 100 &#8594; 1</text>
+</g></svg>
+<p class="note">Network sizes follow Liang <em>et al.</em> Virial terms were kept in the loss so the potential learns the elastic information in the data.</p>
+</article>
+</div>
+
+<div class="eso-grid two">
+<article class="card">
+<h3>Accuracy against DFT</h3>
+<table class="rmse">
+<thead><tr><th>RMSE</th><th>Training</th><th>Unseen 2500 K data</th></tr></thead>
+<tbody>
+<tr><td>Energy</td><td>8.219&times;10<sup>&minus;3</sup> eV/atom</td><td>1.86&times;10<sup>&minus;2</sup> eV/atom</td></tr>
+<tr><td>Force</td><td>0.4778 eV/&Aring;</td><td>0.569 eV/&Aring;</td></tr>
+<tr><td>Virial</td><td>2.618&times;10<sup>&minus;2</sup> eV/atom</td><td>8.11&times;10<sup>&minus;2</sup> eV/atom</td></tr>
+</tbody></table>
+<p>The test set was a DFT trajectory at 2500 K, a temperature not used in training, so it checks how well the potential fills the gaps between sampled temperatures. Energy and force matching had correlation coefficients of 0.998 and 0.925.</p>
+</article>
+<article class="card">
+<h3>Elastic properties without training on them</h3>
+<p>Elastic properties were never sampled explicitly: the training used only constant-volume (NVT) DFT runs and no shear deformations. Even so, the potentials predicted ground-state elastic constants, Poisson ratio and bulk modulus within 0.45&ndash;13.33% of DFT and experimental literature.</p>
+<table class="rmse">
+<thead><tr><th>Carbide</th><th>C<sub>11</sub> (GPa)</th><th>Bulk modulus (GPa)</th><th>Lattice error</th></tr></thead>
+<tbody>
+<tr><td>Cr<sub>23</sub>C<sub>6</sub></td><td>482.06 <small>(471.6&ndash;477)</small></td><td>311.90 <small>(291&ndash;301.0)</small></td><td>0.111%</td></tr>
+<tr><td>Fe<sub>23</sub>C<sub>6</sub></td><td>535.92 <small>(490.7)</small></td><td>356.56 <small>(334.2)</small></td><td>0.438%</td></tr>
+<tr><td>W<sub>23</sub>C<sub>6</sub></td><td>512.88 <small>(510.38)</small></td><td>341.52 <small>(338.52)</small></td><td>0.354%</td></tr>
+<tr><td>Mo<sub>23</sub>C<sub>6</sub></td><td>455.20 <small>(457.24)</small></td><td>267.76 <small>(299.14)</small></td><td>0.740%</td></tr>
+</tbody></table>
+<p class="note">Deep-potential values, with literature values in parentheses (Table 2 of the paper). Lattice errors are for the ground state against Adhikari <em>et al.</em></p>
+</article>
+</div>
+
+<div class="eso-grid two">
+<article class="card">
+<p class="tile-meta">High-temperature behavior</p>
+<h3>Thermal expansion, melting and stability</h3>
+<ul>
+<li><strong>Thermal expansion:</strong> lattice constants grow linearly from 300 to 1500 K, as expected for a stable, weakly anharmonic structure.</li>
+<li><strong>Melting:</strong> each binary shows a clear melting signal, a near-discontinuous jump in volume; for Fe<sub>23</sub>C<sub>6</sub> it appears at 2000 K.</li>
+<li><strong>Equation of state:</strong> a Birch&ndash;Murnaghan fit for Cr<sub>23</sub>C<sub>6</sub> gives a bulk modulus of 355.47 GPa, close to the references and to the LAMMPS elastic calculation.</li>
+<li><strong>Polycrystals:</strong> a 12,271-atom, three-grain polycrystal built with Atomsk stayed thermally stable, a sign the potential handles grain-boundary environments it never saw in training.</li>
+</ul>
+</article>
+<article class="card">
+<p class="tile-meta">Where it leads</p>
+<h3>Toward creep in real superalloys</h3>
+<p>As a proof of concept, the same strategy gave a potential for the high-entropy carbide (Fe,Cr,Mo,W)<sub>23</sub>C<sub>6</sub>, which also formed thermally stable polycrystals. The paper suggests extending the approach to other carbide precipitates in Ni-based superalloys and, eventually, to the grain boundaries where creep deformation happens.</p>
+<p>Similar ideas, sampling chemical disorder widely and testing against properties the model was not trained on, also appear in the later <a href="eso-mlip.html">machine-learning potential for the entropy-stabilized oxide J14</a>.</p>
+<p class="note">Datasets and potentials from the paper: <a href="https://github.com/sakidja/deep_potentials/">github.com/sakidja/deep_potentials</a>.</p>
+</article>
+</div>
+</section>
+
+<section id="refs">
+<h2>References</h2>
+<ol class="refs">
+<li>McGilvry-James, T., <strong>Timalsina, B.</strong>, Mou, M. M., and Sakidja, R. &ldquo;Deep potential development of transition-metal-rich carbides.&rdquo; <em>MRS Advances</em> 7(22), 468&ndash;473 (2022). <a href="https://doi.org/10.1557/s43580-022-00289-0">doi:10.1557/s43580-022-00289-0</a> &middot; <a href="https://www.osti.gov/biblio/1902726">accepted manuscript (OSTI)</a></li>
+<li><strong>Timalsina, B.</strong> &ldquo;Development of EAM and RF-MEAM interatomic potential for zirconium diboride.&rdquo; M.S. thesis, Missouri State University (2021). <a href="https://bearworks.missouristate.edu/cgi/viewcontent.cgi?article=4710&amp;context=theses">BearWorks</a></li>
+</ol>
+<p class="note">The workflow, network and chart diagrams on this page were drawn for this site from the values reported in the MRS Advances paper.</p>
+</section>
+
+<p class="back"><a href="research.html">&larr; Back to Research</a></p>
+</div></body></html>
